@@ -48,7 +48,7 @@ export default function SummerNoticePage() {
               <dd className="mt-1 text-base">2026年8月11日（火）〜8月16日（日）</dd>
             </div>
             <div>
-              <dt className="text-xs tracking-wider text-[#69758a]">通常営業開始</dt>
+              <dt className="text-xs tracking-wider text-[#69758a]">営業再開</dt>
               <dd className="mt-1 text-base">2026年8月17日（月）</dd>
             </div>
           </dl>
@@ -60,7 +60,7 @@ export default function SummerNoticePage() {
           </span>
           <span className="block">夏季休業期間後に対応させていただきます。</span>
           <span className="block">
-            ご迷惑をおかけいたしますが、ご理解くださいますようお願い申し上げます。
+            ご迷惑をおかけいたしますが、ご了承くださいますようお願い申し上げます。
           </span>
         </p>
 

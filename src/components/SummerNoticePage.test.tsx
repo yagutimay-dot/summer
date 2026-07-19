@@ -13,6 +13,7 @@ describe('SummerNoticePage', () => {
       screen.getByRole('heading', { name: '暑中お見舞い申し上げます' }),
     ).toBeInTheDocument()
     expect(screen.getByText('2026年8月11日（火）〜8月16日（日）')).toBeInTheDocument()
+    expect(screen.getByText('営業再開')).toBeInTheDocument()
     expect(screen.getByText('2026年8月17日（月）')).toBeInTheDocument()
   })
 
@@ -25,7 +26,7 @@ describe('SummerNoticePage', () => {
     expect(screen.getByText('夏季休業期間後に対応させていただきます。')).toBeInTheDocument()
     expect(
       screen.getByText(
-        'ご迷惑をおかけいたしますが、ご理解くださいますようお願い申し上げます。',
+        'ご迷惑をおかけいたしますが、ご了承くださいますようお願い申し上げます。',
       ),
     ).toBeInTheDocument()
     expect(container.querySelector('a[href^="mailto:"]')).not.toBeInTheDocument()
