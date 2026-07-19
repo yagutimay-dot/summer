@@ -1,6 +1,12 @@
-import { getDefaultNormalizer, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { act, cleanup, getDefaultNormalizer, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
+
+afterEach(cleanup)
+
+beforeEach(() => {
+  window.history.replaceState(null, '', '/#/')
+})
 
 describe('RIVR hero', () => {
   it('renders the complete hero content', () => {
@@ -19,7 +25,10 @@ describe('RIVR hero', () => {
     expect(screen.getByText('Active Yielders')).toBeInTheDocument()
     expect(screen.getByText('Documentation')).toBeInTheDocument()
     expect(screen.getByText('Library')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: '詳しく見る' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '詳しく見る' })).toHaveAttribute(
+      'href',
+      '#/summer-notice',
+    )
     expect(screen.getByRole('button', { name: 'Join Discord' })).toBeInTheDocument()
 
     for (const label of ['Ecosystem', 'Economics', 'Developers', 'Governance']) {
@@ -39,5 +48,30 @@ describe('RIVR hero', () => {
     expect(video).toHaveAttribute('loop')
     expect(video).toHaveAttribute('playsinline')
     expect(video).toHaveProperty('muted', true)
+  })
+})
+
+describe('summer notice routing', () => {
+  it('shows the notice page for the approved hash route', () => {
+    render(<App />)
+
+    act(() => {
+      window.location.hash = '#/summer-notice'
+      window.dispatchEvent(new HashChangeEvent('hashchange'))
+    })
+
+    expect(screen.getByText('株式会社デジタルキアロ')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'トップページへ戻る' })).toHaveAttribute(
+      'href',
+      '#/',
+    )
+  })
+
+  it('falls back to the home page for an unknown hash', () => {
+    window.history.replaceState(null, '', '/#/unknown')
+    render(<App />)
+
+    expect(screen.getByRole('link', { name: '詳しく見る' })).toBeInTheDocument()
+    expect(screen.queryByText('株式会社デジタルキアロ')).not.toBeInTheDocument()
   })
 })
