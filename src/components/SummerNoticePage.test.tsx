@@ -75,10 +75,32 @@ describe('SummerNoticePage', () => {
     expect(video).toHaveAttribute('loop')
     expect(video).toHaveAttribute('playsinline')
     expect(video).toHaveProperty('muted', true)
-    expect(screen.getByRole('button', { name: '背景動画を停止' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: '背景動画を再生' })).toHaveAttribute(
       'type',
       'button',
     )
+    expect(screen.getByRole('button', { name: '背景動画を再生' })).not.toHaveAttribute(
+      'aria-pressed',
+    )
+  })
+
+  it('keeps the control stopped when autoplay has not reported playback', () => {
+    const { container } = render(<SummerNoticePage />)
+    const video = container.querySelector('video')
+
+    expect(video).toHaveAttribute('autoplay')
+    expect(screen.getByRole('button', { name: '背景動画を再生' })).toBeInTheDocument()
+  })
+
+  it('syncs the control with playing and pause media events', () => {
+    const { container } = render(<SummerNoticePage />)
+    const video = container.querySelector('video')
+
+    fireEvent.playing(video!)
+    expect(screen.getByRole('button', { name: '背景動画を停止' })).toBeInTheDocument()
+
+    fireEvent.pause(video!)
+    expect(screen.getByRole('button', { name: '背景動画を再生' })).toBeInTheDocument()
   })
 
   it('uses contrast-safe glass surfaces and text colors', () => {
@@ -99,11 +121,6 @@ describe('SummerNoticePage', () => {
     const { container } = render(<SummerNoticePage />)
     const video = container.querySelector('video')
 
-    fireEvent.click(screen.getByRole('button', { name: '背景動画を停止' }))
-
-    expect(pauseMock).toHaveBeenCalledOnce()
-    expect(pauseMock.mock.contexts[0]).toBe(video)
-
     fireEvent.click(screen.getByRole('button', { name: '背景動画を再生' }))
 
     expect(playMock).toHaveBeenCalledOnce()
@@ -111,13 +128,18 @@ describe('SummerNoticePage', () => {
     await waitFor(() => {
       expect(screen.getByRole('button', { name: '背景動画を停止' })).toBeInTheDocument()
     })
+
+    fireEvent.click(screen.getByRole('button', { name: '背景動画を停止' }))
+
+    expect(pauseMock).toHaveBeenCalledOnce()
+    expect(pauseMock.mock.contexts[0]).toBe(video)
+    expect(screen.getByRole('button', { name: '背景動画を再生' })).toBeInTheDocument()
   })
 
   it('keeps the video stopped if playback is rejected', async () => {
     playMock.mockRejectedValueOnce(new DOMException('Playback was blocked'))
     render(<SummerNoticePage />)
 
-    fireEvent.click(screen.getByRole('button', { name: '背景動画を停止' }))
     fireEvent.click(screen.getByRole('button', { name: '背景動画を再生' }))
 
     await waitFor(() => {

@@ -7,7 +7,7 @@ const VIDEO_URL = '/videos/暑中見舞.mp4'
 export default function SummerNoticePage() {
   const prefersReducedMotion = useReducedMotion() ?? false
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [isVideoPlaying, setIsVideoPlaying] = useState(!prefersReducedMotion)
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false)
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -44,6 +44,9 @@ export default function SummerNoticePage() {
         loop
         playsInline
         aria-hidden="true"
+        onPlaying={() => setIsVideoPlaying(true)}
+        onPause={() => setIsVideoPlaying(false)}
+        onEnded={() => setIsVideoPlaying(false)}
       />
       <div
         className="absolute inset-0 bg-[rgba(244,247,251,0.82)] backdrop-blur-[2px]"
@@ -60,7 +63,6 @@ export default function SummerNoticePage() {
           type="button"
           className="mb-2 inline-flex h-11 w-11 self-end items-center justify-center rounded-full border border-white/80 bg-[rgba(30,50,90,0.95)] text-white shadow-lg transition-colors hover:bg-[#1e325a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e325a]"
           aria-label={isVideoPlaying ? '背景動画を停止' : '背景動画を再生'}
-          aria-pressed={isVideoPlaying}
           onClick={toggleVideoPlayback}
         >
           {isVideoPlaying ? (
