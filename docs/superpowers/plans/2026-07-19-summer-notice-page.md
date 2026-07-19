@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** トップページの「詳しく見る」から、挨拶文・夏季休業日程・会社情報・連絡先を掲載した専用案内ページへ移動できるようにする。
+**Goal:** トップページの「詳しく見る」から、挨拶文・夏季休業日程・休業中の問い合わせ対応案内を掲載した専用ページへ移動できるようにする。
 
 **Architecture:** 外部ルーティングライブラリは追加せず、`window.location.hash` と `hashchange` を `App` が監視してトップページと案内ページを切り替える。案内内容と背景表現は独立した `SummerNoticePage` コンポーネントへ集約し、トップページ側は `#/summer-notice` への通常リンクだけを持つ。
 
@@ -14,8 +14,8 @@
 - 背景動画は `/videos/暑中見舞.mp4` を無音・自動再生・繰り返し・インライン再生で使用する。
 - 会社名は「株式会社デジタルキアロ」と表示する。
 - 休業期間は「2026年8月11日（火）〜8月16日（日）」、営業再開日は「2026年8月17日（月）」と表示する。
-- メールは `koseki@digital-chiaro.co.jp`、携帯電話は `080-3700-4910`、電話は `03-5806-4161` を使用する。
-- メールは `mailto:`、2件の電話番号は `tel:` リンクにする。
+- 休業情報の下に「夏季休業中にいただいたご連絡、お問い合わせにつきましては、」「夏季休業期間後に対応させていただきます。」「ご迷惑をおかけいたしますが、ご了承くださいますようお願い申し上げます。」の3文を表示する。
+- メールアドレス、携帯電話番号、電話番号などの連絡先は掲載しない。
 - 未知のハッシュではトップページを表示する。
 - パソコンとスマートフォンで横方向のはみ出しや要素の重なりを発生させない。
 
@@ -95,7 +95,7 @@ Expected: `node_modules/`、`dist/`、`*.tsbuildinfo` はコミットに含ま�
 - Consumes: 背景動画 `/videos/暑中見舞.mp4`
 - Produces: 引数なしの React コンポーネント `SummerNoticePage(): JSX.Element`、トップページへの `href="#/"` リンク
 
-- [ ] **Step 1: 案内内容とリンクの失敗するテストを書く**
+- [ ] **Step 1: 案内内容と戻るリンクの失敗するテストを書く**
 
 `src/components/SummerNoticePage.test.tsx` を作成する。
 
@@ -116,21 +116,20 @@ describe('SummerNoticePage', () => {
     expect(screen.getByText('2026年8月17日（月）')).toBeInTheDocument()
   })
 
-  it('provides usable contact and return links', () => {
-    render(<SummerNoticePage />)
+  it('renders the approved response message without contact links', () => {
+    const { container } = render(<SummerNoticePage />)
 
-    expect(screen.getByRole('link', { name: /koseki@digital-chiaro.co.jp/ })).toHaveAttribute(
-      'href',
-      'mailto:koseki@digital-chiaro.co.jp',
-    )
-    expect(screen.getByRole('link', { name: /080-3700-4910/ })).toHaveAttribute(
-      'href',
-      'tel:08037004910',
-    )
-    expect(screen.getByRole('link', { name: /03-5806-4161/ })).toHaveAttribute(
-      'href',
-      'tel:0358064161',
-    )
+    expect(
+      screen.getByText('夏季休業中にいただいたご連絡、お問い合わせにつきましては、'),
+    ).toBeInTheDocument()
+    expect(screen.getByText('夏季休業期間後に対応させていただきます。')).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'ご迷惑をおかけいたしますが、ご了承くださいますようお願い申し上げます。',
+      ),
+    ).toBeInTheDocument()
+    expect(container.querySelector('a[href^="mailto:"]')).not.toBeInTheDocument()
+    expect(container.querySelector('a[href^="tel:"]')).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'トップページへ戻る' })).toHaveAttribute(
       'href',
       '#/',
@@ -166,31 +165,10 @@ Expected: `Cannot find module './SummerNoticePage'` を含む失敗。
 `src/components/SummerNoticePage.tsx` を作成する。
 
 ```tsx
-import { ArrowLeft, CalendarDays, Mail, Phone } from 'lucide-react'
+import { ArrowLeft, CalendarDays } from 'lucide-react'
 import { motion } from 'motion/react'
 
 const VIDEO_URL = '/videos/暑中見舞.mp4'
-
-const contacts = [
-  {
-    label: 'メール',
-    value: 'koseki@digital-chiaro.co.jp',
-    href: 'mailto:koseki@digital-chiaro.co.jp',
-    icon: Mail,
-  },
-  {
-    label: '携帯電話',
-    value: '080-3700-4910',
-    href: 'tel:08037004910',
-    icon: Phone,
-  },
-  {
-    label: '電話',
-    value: '03-5806-4161',
-    href: 'tel:0358064161',
-    icon: Phone,
-  },
-]
 
 export default function SummerNoticePage() {
   return (
@@ -243,21 +221,15 @@ export default function SummerNoticePage() {
           </dl>
         </div>
 
-        <div className="mx-auto mt-5 grid w-full max-w-2xl gap-3 sm:grid-cols-3">
-          {contacts.map(({ label, value, href, icon: Icon }) => (
-            <a
-              key={label}
-              href={href}
-              className="flex min-w-0 items-center gap-3 rounded-2xl border border-white/70 bg-white/45 p-4 transition-colors hover:bg-white/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#40516d]"
-            >
-              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="min-w-0">
-                <span className="block text-xs text-[#69758a]">{label}</span>
-                <span className="block break-all text-sm">{value}</span>
-              </span>
-            </a>
-          ))}
-        </div>
+        <p className="mx-auto mt-5 max-w-2xl rounded-3xl border border-white/70 bg-white/45 p-5 text-center text-sm leading-7 sm:p-6 sm:text-base sm:leading-8">
+          <span className="block">
+            夏季休業中にいただいたご連絡、お問い合わせにつきましては、
+          </span>
+          <span className="block">夏季休業期間後に対応させていただきます。</span>
+          <span className="block">
+            ご迷惑をおかけいたしますが、ご了承くださいますようお願い申し上げます。
+          </span>
+        </p>
 
         <div className="mt-8 text-center">
           <motion.a
@@ -478,8 +450,8 @@ Expected: TypeScriptエラーがなく、Viteビルドが終了コード0で完�
 `http://127.0.0.1:5173/#/` を開き、次を確認する。
 
 - 「詳しく見る」が表示され、押すと `#/summer-notice` へ移動する。
-- 案内ページに会社名、見出し、挨拶文、休業期間、営業再開日、3件の連絡先が表示される。
-- メールと電話のリンク先が仕様どおりである。
+- 案内ページに会社名、見出し、挨拶文、休業期間、営業再開日、指定された3文の案内が表示される。
+- メールや電話への連絡リンクが表示されない。
 - 「トップページへ戻る」とブラウザの戻る操作が機能する。
 - 背景動画上でも文字が読みやすく、要素が重ならない。
 
@@ -489,7 +461,7 @@ Expected: TypeScriptエラーがなく、Viteビルドが終了コード0で完�
 
 - ページ幅とスクロール幅が390pxで一致し、横方向のはみ出しがない。
 - ガラス調パネルの内容を最後まで縦スクロールできる。
-- 見出し、休業情報、連絡先、戻るボタンが重ならない。
+- 見出し、休業情報、追加案内文、戻るボタンが重ならない。
 - 確認後、表示領域の一時設定を解除する。
 
 - [ ] **Step 5: 検証で修正が発生した場合だけコミットする**
