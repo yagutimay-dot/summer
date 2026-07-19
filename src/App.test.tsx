@@ -1,4 +1,4 @@
-import { act, cleanup, getDefaultNormalizer, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, getDefaultNormalizer, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 
@@ -52,15 +52,16 @@ describe('RIVR hero', () => {
 })
 
 describe('summer notice routing', () => {
-  it('shows the notice page for the approved hash route', () => {
+  it('opens the notice page through the details link', async () => {
     render(<App />)
 
-    act(() => {
-      window.location.hash = '#/summer-notice'
-      window.dispatchEvent(new HashChangeEvent('hashchange'))
+    fireEvent.click(screen.getByRole('link', { name: '詳しく見る' }))
+
+    await waitFor(() => {
+      expect(window.location.hash).toBe('#/summer-notice')
     })
 
-    expect(screen.getByText('株式会社デジタルキアロ')).toBeInTheDocument()
+    expect(await screen.findByText('株式会社デジタルキアロ')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'トップページへ戻る' })).toHaveAttribute(
       'href',
       '#/',
