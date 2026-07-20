@@ -1,0 +1,66 @@
+// @ts-ignore The app TypeScript project excludes Node types; Vitest provides this module at runtime.
+import { existsSync, readFileSync, statSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+
+declare const process: { cwd(): string }
+
+const emailPath = `${process.cwd()}/email/outlook-summer-greeting.html`
+const posterPath = `${process.cwd()}/public/email/assets/summer-greeting-poster.png`
+
+describe('Outlook summer greeting email', () => {
+  it('uses video with a linked poster fallback and approved Japanese copy', () => {
+    const html = readFileSync(emailPath, 'utf8')
+
+    expect(html).toContain('<video')
+    expect(html).toContain('https://yagutimay-dot.github.io/summer/videos/暑中見舞.mp4')
+    expect(html).toContain('https://yagutimay-dot.github.io/summer/email/assets/summer-greeting-poster.png')
+    expect(html).toContain('href="https://yagutimay-dot.github.io/summer/email/"')
+    expect(html).toContain('暑中お見舞い申し上げます')
+    expect(html).toContain('夏季休業期間')
+    expect(html).toContain('2026年8月11日（火）〜8月16日（日）')
+    expect(html).toContain('2026年8月17日（月）')
+    expect(html).toContain('<!--[if mso]>')
+    expect(html).toContain('5.2K')
+
+    for (const text of [
+      'ご挨拶',
+      '夏季休業',
+      '営業再開',
+      '会社案内',
+      '夏季休業期間',
+      '詳しく見る',
+      '夏季休業のご案内',
+      'お知らせ',
+    ]) {
+      expect(html).toContain(text)
+    }
+
+    for (const text of [
+      'Ecosystem',
+      'Economics',
+      'Developers',
+      'Governance',
+      'Active Yielders',
+      'Join Discord',
+      'Documentation',
+      'Library',
+    ]) {
+      expect(html).not.toContain(text)
+    }
+  })
+
+  it('excludes unsafe interactive content and contact details', () => {
+    const html = readFileSync(emailPath, 'utf8')
+
+    expect(html).not.toMatch(/<script\b/i)
+    expect(html).not.toMatch(/<iframe\b/i)
+    expect(html).not.toMatch(/<form\b/i)
+    expect(html).not.toMatch(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)
+    expect(html).not.toMatch(/080-3700-4910|03-5806-4161/)
+  })
+
+  it('includes a non-empty generated poster asset', () => {
+    expect(existsSync(posterPath)).toBe(true)
+    expect(statSync(posterPath).size).toBeGreaterThan(10_000)
+  })
+})
