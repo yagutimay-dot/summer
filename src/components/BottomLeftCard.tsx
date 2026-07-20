@@ -12,7 +12,7 @@ export default function BottomLeftCard() {
       <div className="flex flex-col">
         <span className="text-2xl md:text-3xl font-normal text-[rgba(30,50,90,0.9)] tracking-tight">5.2K</span>
         <span className="text-[10px] md:text-[12px] font-normal text-[rgba(30,50,90,0.6)] uppercase tracking-wider">
-          Active Yielders
+          夏季休業期間
         </span>
       </div>
 
@@ -25,7 +25,7 @@ export default function BottomLeftCard() {
         <div className="bg-[rgba(30,50,90,0.1)] p-1 rounded-full flex items-center justify-center">
           <ArrowUpRight className="w-4 h-4 text-[rgba(30,50,90,0.9)]" aria-hidden="true" />
         </div>
-        <span className="text-[14px] font-normal text-[rgba(30,50,90,0.9)]">Join Discord</span>
+        <span className="text-[14px] font-normal text-[rgba(30,50,90,0.9)]">詳しく見る</span>
       </motion.button>
     </motion.div>
   )

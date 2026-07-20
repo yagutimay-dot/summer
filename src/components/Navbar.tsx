@@ -2,10 +2,10 @@ import { ArrowUpRight, ChevronRight } from 'lucide-react'
 import { motion } from 'motion/react'
 
 const menuItems = [
-  { label: 'Ecosystem', hasDropdown: false },
-  { label: 'Economics', hasDropdown: true },
-  { label: 'Developers', hasDropdown: false },
-  { label: 'Governance', hasDropdown: true },
+  { label: 'ご挨拶', hasDropdown: false },
+  { label: '夏季休業', hasDropdown: true },
+  { label: '営業再開', hasDropdown: false },
+  { label: '会社案内', hasDropdown: true },
 ]
 
 export default function Navbar() {

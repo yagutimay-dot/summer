@@ -22,17 +22,30 @@ describe('RIVR hero', () => {
     expect(screen.getByText('誠に勝手ながら、弊社の夏季休業につきまして')).toBeInTheDocument()
     expect(screen.getByText('ご案内を差し上げたくご連絡させていただきました。')).toBeInTheDocument()
     expect(screen.getByText('5.2K')).toBeInTheDocument()
-    expect(screen.getByText('Active Yielders')).toBeInTheDocument()
-    expect(screen.getByText('Documentation')).toBeInTheDocument()
-    expect(screen.getByText('Library')).toBeInTheDocument()
+    expect(screen.getByText('夏季休業期間')).toBeInTheDocument()
+    expect(screen.getByText('夏季休業のご案内')).toBeInTheDocument()
+    expect(screen.getByText('お知らせ')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: '詳しく見る' })).toHaveAttribute(
       'href',
       '#/summer-notice',
     )
-    expect(screen.getByRole('button', { name: 'Join Discord' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '詳しく見る' })).toBeInTheDocument()
 
-    for (const label of ['Ecosystem', 'Economics', 'Developers', 'Governance']) {
+    for (const label of ['ご挨拶', '夏季休業', '営業再開', '会社案内']) {
       expect(screen.getByText(label)).toBeInTheDocument()
+    }
+
+    for (const oldLabel of [
+      'Ecosystem',
+      'Economics',
+      'Developers',
+      'Governance',
+      'Active Yielders',
+      'Join Discord',
+      'Documentation',
+      'Library',
+    ]) {
+      expect(screen.queryByText(oldLabel)).not.toBeInTheDocument()
     }
   })
 
