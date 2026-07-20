@@ -58,4 +58,12 @@ describe('email landing page', () => {
     expect(html).not.toMatch(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)
     expect(html).not.toMatch(/080-3700-4910|03-5806-4161/)
   })
+
+  it('keeps video controls interactive while preserving clickable links', () => {
+    const html = readFileSync(emailPagePath, 'utf8')
+
+    expect(html).toMatch(/\.veil\s*\{[^}]*pointer-events:\s*none;/s)
+    expect(html).toMatch(/\.content\s*\{[^}]*pointer-events:\s*none;/s)
+    expect(html).toMatch(/\.button\s*\{[^}]*pointer-events:\s*auto;/s)
+  })
 })
