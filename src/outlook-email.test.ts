@@ -1,11 +1,15 @@
 // @ts-ignore The app TypeScript project excludes Node types; Vitest provides this module at runtime.
 import { existsSync, readFileSync, statSync } from 'node:fs'
+// @ts-ignore The app TypeScript project excludes Node types; Vitest provides this module at runtime.
+import { spawnSync } from 'node:child_process'
+import ffmpegPath from 'ffmpeg-static'
 import { describe, expect, it } from 'vitest'
 
 declare const process: { cwd(): string }
 
 const emailPath = `${process.cwd()}/email/outlook-summer-greeting.html`
 const posterPath = `${process.cwd()}/public/email/assets/summer-greeting-poster.png`
+const posterScriptPath = `${process.cwd()}/scripts/extract-email-poster.mjs`
 
 describe('Outlook summer greeting email', () => {
   it('uses video with a linked poster fallback and approved Japanese copy', () => {
@@ -62,5 +66,45 @@ describe('Outlook summer greeting email', () => {
   it('includes a non-empty generated poster asset', () => {
     expect(existsSync(posterPath)).toBe(true)
     expect(statSync(posterPath).size).toBeGreaterThan(10_000)
+  })
+
+  it('reproducibly draws a visible play indicator in the poster center', () => {
+    const script = readFileSync(posterScriptPath, 'utf8')
+
+    expect(script).toContain('color=black@0.55')
+    expect(script.match(/color=white/g)?.length).toBeGreaterThanOrEqual(8)
+
+    const result = spawnSync(
+      ffmpegPath,
+      [
+        '-v',
+        'error',
+        '-i',
+        posterPath,
+        '-vf',
+        'crop=160:120:(iw-160)/2:(ih-120)/2,format=rgb24',
+        '-frames:v',
+        '1',
+        '-f',
+        'rawvideo',
+        'pipe:1',
+      ],
+      { maxBuffer: 160 * 120 * 3 + 1024 },
+    )
+
+    expect(result.status).toBe(0)
+
+    let whitePixelCount = 0
+    for (let offset = 0; offset < result.stdout.length; offset += 3) {
+      if (
+        result.stdout[offset] >= 245 &&
+        result.stdout[offset + 1] >= 245 &&
+        result.stdout[offset + 2] >= 245
+      ) {
+        whitePixelCount += 1
+      }
+    }
+
+    expect(whitePixelCount).toBeGreaterThan(1_500)
   })
 })
