@@ -16,8 +16,8 @@ export default function BottomLeftCard() {
         </span>
       </div>
 
-      <motion.button
-        type="button"
+      <motion.a
+        href="#/summer-notice"
         className="flex items-center bg-white rounded-full pl-1.5 pr-5 py-1.5 gap-2 hover:bg-white/90 transition-colors self-start group"
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
@@ -26,7 +26,7 @@ export default function BottomLeftCard() {
           <ArrowUpRight className="w-4 h-4 text-[rgba(30,50,90,0.9)]" aria-hidden="true" />
         </div>
         <span className="text-[14px] font-normal text-[rgba(30,50,90,0.9)]">詳しく見る</span>
-      </motion.button>
+      </motion.a>
     </motion.div>
   )
 }

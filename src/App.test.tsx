@@ -25,11 +25,13 @@ describe('RIVR hero', () => {
     expect(screen.getByText('夏季休業期間')).toBeInTheDocument()
     expect(screen.getByText('夏季休業のご案内')).toBeInTheDocument()
     expect(screen.getByText('お知らせ')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: '詳しく見る' })).toHaveAttribute(
-      'href',
-      '#/summer-notice',
-    )
-    expect(screen.getByRole('button', { name: '詳しく見る' })).toBeInTheDocument()
+    const detailLinks = screen.getAllByRole('link', { name: '詳しく見る' })
+
+    expect(detailLinks).toHaveLength(2)
+    for (const link of detailLinks) {
+      expect(link).toHaveAttribute('href', '#/summer-notice')
+    }
+    expect(screen.queryByRole('button', { name: '詳しく見る' })).not.toBeInTheDocument()
 
     for (const label of ['ご挨拶', '夏季休業', '営業再開', '会社案内']) {
       expect(screen.getByText(label)).toBeInTheDocument()
@@ -65,10 +67,11 @@ describe('RIVR hero', () => {
 })
 
 describe('summer notice routing', () => {
-  it('opens the notice page through the details link', async () => {
+  it.each([0, 1])('opens the notice page through details link %s', async (linkIndex) => {
     render(<App />)
 
-    fireEvent.click(screen.getByRole('link', { name: '詳しく見る' }))
+    const detailLinks = screen.getAllByRole('link', { name: '詳しく見る' })
+    fireEvent.click(detailLinks[linkIndex])
 
     await waitFor(() => {
       expect(window.location.hash).toBe('#/summer-notice')
@@ -85,7 +88,7 @@ describe('summer notice routing', () => {
     window.history.replaceState(null, '', '/#/unknown')
     render(<App />)
 
-    expect(screen.getByRole('link', { name: '詳しく見る' })).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: '詳しく見る' })).toHaveLength(2)
     expect(screen.queryByText('株式会社デジタルキアロ')).not.toBeInTheDocument()
   })
 })
