@@ -23,4 +23,36 @@ describe('GitHub Pages deployment', () => {
     expect(workflow).toContain('path: ./dist')
     expect(workflow).toContain('uses: actions/deploy-pages@v4')
   })
+
+  it('scopes least-privilege permissions to the build and deploy jobs', () => {
+    const workflow = readFileSync(workflowPath, 'utf8')
+    const jobsIndex = workflow.indexOf('\njobs:')
+    const buildIndex = workflow.indexOf('\n  build:', jobsIndex)
+    const deployIndex = workflow.indexOf('\n  deploy:', buildIndex)
+
+    expect(jobsIndex).toBeGreaterThan(-1)
+    expect(buildIndex).toBeGreaterThan(jobsIndex)
+    expect(deployIndex).toBeGreaterThan(buildIndex)
+
+    const workflowScope = workflow.slice(0, jobsIndex)
+    const buildJob = workflow.slice(buildIndex, deployIndex)
+    const deployJob = workflow.slice(deployIndex)
+
+    expect(workflowScope).not.toContain('\npermissions:')
+    const buildPermissions = buildJob.match(
+      /\n    permissions:\n((?:      [^\n]+\n)+)/,
+    )?.[1]
+    const deployPermissions = deployJob.match(
+      /\n    permissions:\n((?:      [^\n]+\n)+)/,
+    )?.[1]
+
+    expect(buildPermissions).toBe('      contents: read\n      pages: read\n')
+    expect(deployPermissions).toBe(
+      '      pages: write\n      id-token: write\n',
+    )
+    expect(deployJob).toContain('\n    needs: build\n')
+    expect(deployJob).toContain(
+      '\n    environment:\n      name: github-pages\n',
+    )
+  })
 })
