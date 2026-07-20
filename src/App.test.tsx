@@ -42,7 +42,7 @@ describe('RIVR hero', () => {
 
     expect(video).toHaveAttribute(
       'src',
-      '/videos/暑中見舞.mp4',
+      '/summer/videos/暑中見舞.mp4',
     )
     expect(video).toHaveAttribute('autoplay')
     expect(video).toHaveAttribute('loop')

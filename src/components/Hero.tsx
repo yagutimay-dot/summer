@@ -4,7 +4,7 @@ import BottomRightCorner from './BottomRightCorner'
 import HeroBadge from './HeroBadge'
 import Navbar from './Navbar'
 
-const VIDEO_URL = '/videos/暑中見舞.mp4'
+const VIDEO_URL = `${import.meta.env.BASE_URL}videos/暑中見舞.mp4`
 
 export default function Hero() {
   return (

@@ -70,7 +70,7 @@ describe('SummerNoticePage', () => {
     const { container } = render(<SummerNoticePage />)
     const video = container.querySelector('video')
 
-    expect(video).toHaveAttribute('src', '/videos/暑中見舞.mp4')
+    expect(video).toHaveAttribute('src', '/summer/videos/暑中見舞.mp4')
     expect(video).toHaveAttribute('autoplay')
     expect(video).toHaveAttribute('loop')
     expect(video).toHaveAttribute('playsinline')

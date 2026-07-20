@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, CalendarDays, Pause, Play } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 
-const VIDEO_URL = '/videos/暑中見舞.mp4'
+const VIDEO_URL = `${import.meta.env.BASE_URL}videos/暑中見舞.mp4`
 
 export default function SummerNoticePage() {
   const prefersReducedMotion = useReducedMotion() ?? false
