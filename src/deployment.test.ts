@@ -8,7 +8,7 @@ const workflowPath = `${process.cwd()}/.github/workflows/deploy-pages.yml`
 
 describe('GitHub Pages deployment', () => {
   it('builds and deploys the main branch with the official Pages actions', () => {
-    const workflow = readFileSync(workflowPath, 'utf8')
+    const workflow = readFileSync(workflowPath, 'utf8').replace(/\r\n/g, '\n')
 
     expect(workflow).toContain('branches: [main]')
     expect(workflow).toContain('pages: write')
@@ -25,7 +25,7 @@ describe('GitHub Pages deployment', () => {
   })
 
   it('scopes least-privilege permissions to the build and deploy jobs', () => {
-    const workflow = readFileSync(workflowPath, 'utf8')
+    const workflow = readFileSync(workflowPath, 'utf8').replace(/\r\n/g, '\n')
     const jobsIndex = workflow.indexOf('\njobs:')
     const buildIndex = workflow.indexOf('\n  build:', jobsIndex)
     const deployIndex = workflow.indexOf('\n  deploy:', buildIndex)
