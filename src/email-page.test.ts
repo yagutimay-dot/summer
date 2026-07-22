@@ -26,10 +26,12 @@ describe('email landing page', () => {
       'お知らせ',
       '詳しく見る',
       '現在のページへ戻る',
-      '5.2K',
     ]) {
       expect(html).toContain(text)
     }
+
+    expect(html).not.toContain('5.2K')
+    expect(html).toContain('夏季休業期間')
 
     for (const text of [
       'Ecosystem',

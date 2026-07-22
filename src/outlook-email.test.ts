@@ -24,7 +24,8 @@ describe('Outlook summer greeting email', () => {
     expect(html).toContain('2026年8月11日（火）〜8月16日（日）')
     expect(html).toContain('2026年8月17日（月）')
     expect(html).toContain('<!--[if mso]>')
-    expect(html).toContain('5.2K')
+    expect(html).not.toContain('5.2K')
+    expect(html).toContain('夏季休業期間')
 
     for (const text of [
       'ご挨拶',
