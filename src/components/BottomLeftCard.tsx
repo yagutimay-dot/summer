@@ -10,7 +10,6 @@ export default function BottomLeftCard() {
       transition={{ duration: 0.8, delay: 0.2 }}
     >
       <div className="flex flex-col">
-        <span className="text-2xl md:text-3xl font-normal text-[rgba(30,50,90,0.9)] tracking-tight">5.2K</span>
         <span className="text-[10px] md:text-[12px] font-normal text-[rgba(30,50,90,0.6)] uppercase tracking-wider">
           夏季休業期間
         </span>

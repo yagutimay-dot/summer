@@ -31,7 +31,7 @@ export default function Navbar() {
       </ul>
 
       <div className="md:hidden">
-        <span className="font-regular tracking-tighter text-xl text-[rgba(30,50,90,0.9)]">RIVR</span>
+        <span className="font-regular tracking-tighter text-xl text-[rgba(30,50,90,0.9)]">2026</span>
       </div>
 
       <div className="flex-1 flex justify-end">
