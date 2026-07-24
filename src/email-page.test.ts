@@ -31,6 +31,7 @@ describe('email landing page', () => {
 
     expect(html).not.toContain('暑中お見舞い申し上げます')
     expect(html).not.toContain('暑中お見舞い・夏季休業のご案内')
+    expect(html).not.toContain('5.2K')
     expect(html).toContain('夏季休業期間')
 
     for (const text of [

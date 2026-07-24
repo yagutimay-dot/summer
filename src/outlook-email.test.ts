@@ -18,6 +18,9 @@ describe('Outlook summer greeting email', () => {
     expect(html).toContain('<video')
     expect(html).toContain('<title>夏季休暇のお知らせ</title>')
     expect(html).toContain(
+      '<h1 style="margin:0;text-align:center;font-size:38px;line-height:1.3;font-weight:400;color:#5e6470;">夏季休暇のお知らせ</h1>',
+    )
+    expect(html).toContain(
       'https://yagutimay-dot.github.io/summer/videos/夏季休暇のお知らせ-8秒.mp4',
     )
     expect(html).not.toContain(
