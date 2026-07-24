@@ -49,12 +49,19 @@ describe('SummerNoticePage', () => {
     expect(screen.getByText('2026年8月11日（火）〜8月16日（日）')).toBeInTheDocument()
     expect(screen.getByText('営業再開')).toBeInTheDocument()
     expect(screen.getByText('2026年8月17日（月）')).toBeInTheDocument()
+    const noticeDetails = screen.getByText('休業期間').closest('dl')
+    const emergencyContact = noticeDetails?.nextElementSibling
+
+    expect(emergencyContact).toHaveTextContent('緊急連絡先')
+    expect(emergencyContact?.textContent).toContain('古関勝　携帯：080-3700-4910')
     expect(screen.getByText('緊急連絡先')).toBeInTheDocument()
-    expect(
+    const emergencyContactValue =
       screen.getByText('古関勝　携帯：080-3700-4910', {
         normalizer: (value) => value,
-      }),
-    ).toBeInTheDocument()
+      })
+
+    expect(emergencyContactValue.tagName).toBe('SPAN')
+    expect(emergencyContactValue.closest('a')).toBeNull()
   })
 
   it('renders the approved response message and plain-text emergency contact', () => {
