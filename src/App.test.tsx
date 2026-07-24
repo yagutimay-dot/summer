@@ -19,9 +19,13 @@ describe('RIVR hero', () => {
         normalizer: getDefaultNormalizer({ collapseWhitespace: false }),
       }),
     ).toBeInTheDocument()
-    expect(screen.getByText('平素は格別のご高配を賜り、厚く御礼申し上げます。')).toBeInTheDocument()
-    expect(screen.getByText('誠に勝手ながら、弊社の夏季休業につきまして')).toBeInTheDocument()
-    expect(screen.getByText('ご案内を差し上げたくご連絡させていただきました。')).toBeInTheDocument()
+    for (const removedCopy of [
+      '平素は格別のご高配を賜り、厚く御礼申し上げます。',
+      '誠に勝手ながら、弊社の夏季休業につきまして',
+      'ご案内を差し上げたくご連絡させていただきました。',
+    ]) {
+      expect(screen.queryByText(removedCopy)).not.toBeInTheDocument()
+    }
     expect(screen.queryByText('5.2K')).not.toBeInTheDocument()
     expect(screen.getByText('夏季休業期間')).toBeInTheDocument()
     expect(screen.getByText('2026')).toBeInTheDocument()

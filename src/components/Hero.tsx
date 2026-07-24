@@ -33,18 +33,6 @@ export default function Hero() {
             >
               夏季休暇のお知らせ
             </motion.h1>
-            <motion.p
-              className="text-sm sm:text-base md:text-lg text-[#5E6470] opacity-80 leading-relaxed max-w-xl font-normal"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              <span>平素は格別のご高配を賜り、厚く御礼申し上げます。</span>
-              <br />
-              <span>誠に勝手ながら、弊社の夏季休業につきまして</span>
-              <br />
-              <span>ご案内を差し上げたくご連絡させていただきました。</span>
-            </motion.p>
           </div>
 
           <BottomLeftCard />
