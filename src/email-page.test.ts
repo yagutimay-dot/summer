@@ -11,13 +11,12 @@ describe('email landing page', () => {
     const html = readFileSync(emailPagePath, 'utf8')
 
     for (const text of [
-      '暑中お見舞い・夏季休業のご案内',
+      '夏季休暇のお知らせ',
       'ご挨拶',
       '夏季休業',
       '営業再開',
       '会社案内',
       '株式会社デジタルキアロ',
-      '暑中お見舞い申し上げます',
       '平素は格別のご高配を賜り、厚く御礼申し上げます。',
       '誠に勝手ながら、弊社の夏季休業につきまして',
       'ご案内を差し上げたくご連絡させていただきました。',
@@ -30,7 +29,8 @@ describe('email landing page', () => {
       expect(html).toContain(text)
     }
 
-    expect(html).not.toContain('5.2K')
+    expect(html).not.toContain('暑中お見舞い申し上げます')
+    expect(html).not.toContain('暑中お見舞い・夏季休業のご案内')
     expect(html).toContain('夏季休業期間')
 
     for (const text of [
@@ -48,7 +48,10 @@ describe('email landing page', () => {
       expect(html).not.toContain(text)
     }
 
-    expect(html).toContain('src="/summer/videos/暑中見舞.mp4"')
+    expect(html).toContain('<title>夏季休暇のお知らせ</title>')
+    expect(html).toContain('<h1>夏季休暇のお知らせ</h1>')
+    expect(html).toContain('src="/summer/videos/夏季休暇のお知らせ-8秒.mp4"')
+    expect(html).not.toContain('src="/summer/videos/暑中見舞.mp4"')
     expect(html).toContain('poster="/summer/email/assets/summer-greeting-poster.png"')
     expect(html).toContain('2026年8月11日（火）〜8月16日（日）')
     expect(html).toContain('2026年8月17日（月）')

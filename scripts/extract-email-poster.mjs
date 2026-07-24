@@ -3,7 +3,9 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import ffmpegPath from 'ffmpeg-static'
 
-const input = fileURLToPath(new URL('../public/videos/暑中見舞.mp4', import.meta.url))
+const input = fileURLToPath(
+  new URL('../public/videos/夏季休暇のお知らせ-8秒.mp4', import.meta.url),
+)
 const outputDirectory = fileURLToPath(new URL('../public/email/assets/', import.meta.url))
 const output = fileURLToPath(
   new URL('../public/email/assets/summer-greeting-poster.png', import.meta.url),

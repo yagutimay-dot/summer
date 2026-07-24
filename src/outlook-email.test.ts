@@ -16,10 +16,17 @@ describe('Outlook summer greeting email', () => {
     const html = readFileSync(emailPath, 'utf8')
 
     expect(html).toContain('<video')
-    expect(html).toContain('https://yagutimay-dot.github.io/summer/videos/暑中見舞.mp4')
+    expect(html).toContain('<title>夏季休暇のお知らせ</title>')
+    expect(html).toContain(
+      'https://yagutimay-dot.github.io/summer/videos/夏季休暇のお知らせ-8秒.mp4',
+    )
+    expect(html).not.toContain(
+      'https://yagutimay-dot.github.io/summer/videos/暑中見舞.mp4',
+    )
     expect(html).toContain('https://yagutimay-dot.github.io/summer/email/assets/summer-greeting-poster.png')
     expect(html).toContain('href="https://yagutimay-dot.github.io/summer/email/"')
-    expect(html).toContain('暑中お見舞い申し上げます')
+    expect(html).toContain('夏季休暇のお知らせ')
+    expect(html).not.toContain('暑中お見舞い申し上げます')
     expect(html).toContain('夏季休業期間')
     expect(html).toContain('2026年8月11日（火）〜8月16日（日）')
     expect(html).toContain('2026年8月17日（月）')
@@ -72,6 +79,8 @@ describe('Outlook summer greeting email', () => {
   it('reproducibly draws a visible play indicator in the poster center', () => {
     const script = readFileSync(posterScriptPath, 'utf8')
 
+    expect(script).toContain('../public/videos/夏季休暇のお知らせ-8秒.mp4')
+    expect(script).not.toContain('../public/videos/暑中見舞.mp4')
     expect(script).toContain('color=black@0.55')
     expect(script.match(/color=white/g)?.length).toBeGreaterThanOrEqual(8)
 

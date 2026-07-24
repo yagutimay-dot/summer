@@ -9,7 +9,7 @@ $html = Get-Content -LiteralPath $resolvedHtml -Raw -Encoding UTF8
 
 $outlook = New-Object -ComObject Outlook.Application
 $mail = $outlook.CreateItem(0)
-$mail.Subject = '暑中お見舞い・夏季休業のご案内'
+$mail.Subject = '夏季休暇のお知らせ'
 $mail.To = ''
 $mail.CC = ''
 $mail.BCC = ''
