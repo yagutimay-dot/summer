@@ -12,6 +12,7 @@
 
 - 案内ページへ追加する文言は「盛夏の候、皆様におかれましては、ますますご清栄のこととお慶び申し上げます」と完全一致させる。
 - 追加文は「平素は格別のご高配を賜り、厚く御礼申し上げます。」の直前に配置する。
+- 案内ページの日付欄直下へ「緊急連絡先　古関勝　携帯：080-3700-4910」を通常の文字として追加し、`tel:` リンクにしない。
 - トップページから指定された3行を段落要素ごと削除し、空要素やCSS非表示を残さない。
 - トップページの見出し、動画、ナビゲーション、2つの「詳しく見る」リンク、下部カードを維持する。
 - 公開メール用ページ、Outlook用HTML、Outlook作成スクリプト、日付、会社名、動画、ポスター、リンク先は変更しない。
@@ -19,7 +20,7 @@
 
 ---
 
-### Task 1: 案内ページへ季節の挨拶を追加
+### Task 1: 案内ページへ季節の挨拶と緊急連絡先を追加
 
 **Files:**
 - Modify: `src/components/SummerNoticePage.test.tsx`
@@ -27,9 +28,9 @@
 
 **Interfaces:**
 - Consumes: `SummerNoticePage` の既存挨拶段落
-- Produces: 既存文の直前に追加文を表示する案内ページ
+- Produces: 既存文の直前に追加文を表示し、日付欄直下に通常テキストの緊急連絡先を表示する案内ページ
 
-- [ ] **Step 1: 追加文と文章順序を検証する失敗テストを書く**
+- [ ] **Step 1: 追加文、文章順序、緊急連絡先を検証する失敗テストを書く**
 
 `src/components/SummerNoticePage.test.tsx` の `renders the approved summer closure notice` に次を追加する。
 
@@ -43,7 +44,19 @@ expect(screen.getByText(existingGreeting)).toBeInTheDocument()
 expect(document.body.textContent?.indexOf(seasonalGreeting)).toBeLessThan(
   document.body.textContent?.indexOf(existingGreeting) ?? -1,
 )
+expect(screen.getByText('緊急連絡先')).toBeInTheDocument()
+expect(screen.getByText('古関勝　携帯：080-3700-4910')).toBeInTheDocument()
 ```
+
+`renders the approved response message without contact links` を `renders the approved response message and plain-text emergency contact` に改名し、電話番号の不在を検証している次のアサーションだけを削除する。
+
+```tsx
+expect(container.textContent).not.toMatch(
+  /0\d{1,4}[-‐‑‒–—―ー\s]?\d{1,4}[-‐‑‒–—―ー\s]?\d{3,4}/,
+)
+```
+
+`mailto:`・`tel:` リンクの不在とメールアドレスの不在を検証する既存アサーションは維持する。
 
 - [ ] **Step 2: テストを実行してREDを確認する**
 
@@ -53,7 +66,7 @@ Run:
 npm.cmd test -- src/components/SummerNoticePage.test.tsx
 ```
 
-Expected: `getByText` が追加文を見つけられず、対象テストが失敗する。
+Expected: `getByText` が追加文と緊急連絡先を見つけられず、対象テストが失敗する。
 
 - [ ] **Step 3: 案内ページへ最小実装を追加する**
 
@@ -68,7 +81,20 @@ Expected: `getByText` が追加文を見つけられず、対象テストが失�
 
 後続の2行と閉じタグは変更しない。
 
-- [ ] **Step 4: 対象テストを実行してGREENを確認する**
+- [ ] **Step 4: 日付欄直下へ緊急連絡先を追加する**
+
+`src/components/SummerNoticePage.tsx` の日付を表示する `</dl>` の直後へ次を追加する。
+
+```tsx
+<div className="mt-5 border-t border-[#d7deea] pt-4 text-sm text-[#3b4960] sm:flex sm:items-center sm:gap-4">
+  <span className="font-medium text-[#263b57]">緊急連絡先</span>
+  <span className="mt-1 block sm:mt-0">古関勝　携帯：080-3700-4910</span>
+</div>
+```
+
+画面が広い場合は1行、狭い場合は自然に折り返す。`a` 要素や `tel:` URLは追加しない。
+
+- [ ] **Step 5: 対象テストを実行してGREENを確認する**
 
 Run:
 
@@ -78,11 +104,11 @@ npm.cmd test -- src/components/SummerNoticePage.test.tsx
 
 Expected: 対象ファイルの全テストが成功する。
 
-- [ ] **Step 5: Task 1をコミットする**
+- [ ] **Step 6: Task 1をコミットする**
 
 ```powershell
 git add -- src/components/SummerNoticePage.test.tsx src/components/SummerNoticePage.tsx
-git commit -m "feat: add seasonal greeting to summer notice"
+git commit -m "feat: expand summer notice details"
 ```
 
 ---
@@ -234,4 +260,5 @@ Expected:
 
 - 「盛夏の候、皆様におかれましては、ますますご清栄のこととお慶び申し上げます」が表示される。
 - 追加文が「平素は格別のご高配を賜り、厚く御礼申し上げます。」より前に表示される。
+- 日付欄直下に「緊急連絡先　古関勝　携帯：080-3700-4910」が通常の文字として表示される。
 - 日付、本文、会社名、動画、再生・停止ボタン、トップページへのリンクが維持される。
