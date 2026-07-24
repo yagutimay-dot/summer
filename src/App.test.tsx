@@ -12,7 +12,11 @@ describe('RIVR hero', () => {
   it('renders the complete hero content', () => {
     render(<App />)
 
-    expect(screen.getByRole('heading', { name: '夏季休暇のお知らせ' })).toBeInTheDocument()
+    const heroHeading = screen.getByRole('heading', { name: '夏季休暇のお知らせ' })
+
+    expect(heroHeading).toBeInTheDocument()
+    expect(heroHeading).toHaveClass('text-white')
+    expect(heroHeading).not.toHaveClass('text-[#5E6470]')
     expect(screen.queryByRole('heading', { name: '暑中お見舞い申し上げます' })).not.toBeInTheDocument()
     expect(
       screen.getByText('デジタル　キアロ', {
