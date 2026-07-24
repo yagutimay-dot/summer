@@ -30,6 +30,9 @@ afterEach(() => {
 describe('SummerNoticePage', () => {
   it('renders the approved summer closure notice', () => {
     render(<SummerNoticePage />)
+    const seasonalGreeting =
+      '盛夏の候、皆様におかれましては、ますますご清栄のこととお慶び申し上げます'
+    const existingGreeting = '平素は格別のご高配を賜り、厚く御礼申し上げます。'
 
     expect(screen.getByText('株式会社デジタルキアロ')).toBeInTheDocument()
     expect(
@@ -38,12 +41,23 @@ describe('SummerNoticePage', () => {
     expect(
       screen.queryByRole('heading', { name: '暑中お見舞い申し上げます' }),
     ).not.toBeInTheDocument()
+    expect(screen.getByText(seasonalGreeting)).toBeInTheDocument()
+    expect(screen.getByText(existingGreeting)).toBeInTheDocument()
+    expect(document.body.textContent?.indexOf(seasonalGreeting)).toBeLessThan(
+      document.body.textContent?.indexOf(existingGreeting) ?? -1,
+    )
     expect(screen.getByText('2026年8月11日（火）〜8月16日（日）')).toBeInTheDocument()
     expect(screen.getByText('営業再開')).toBeInTheDocument()
     expect(screen.getByText('2026年8月17日（月）')).toBeInTheDocument()
+    expect(screen.getByText('緊急連絡先')).toBeInTheDocument()
+    expect(
+      screen.getByText('古関勝　携帯：080-3700-4910', {
+        normalizer: (value) => value,
+      }),
+    ).toBeInTheDocument()
   })
 
-  it('renders the approved response message without contact links', () => {
+  it('renders the approved response message and plain-text emergency contact', () => {
     const { container } = render(<SummerNoticePage />)
 
     expect(
@@ -59,9 +73,6 @@ describe('SummerNoticePage', () => {
     expect(container.querySelector('a[href^="tel:"]')).not.toBeInTheDocument()
     expect(container.textContent).not.toMatch(
       /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i,
-    )
-    expect(container.textContent).not.toMatch(
-      /0\d{1,4}[-‐‑‒–—―ー\s]?\d{1,4}[-‐‑‒–—―ー\s]?\d{3,4}/,
     )
     expect(screen.getByRole('link', { name: 'トップページへ戻る' })).toHaveAttribute(
       'href',

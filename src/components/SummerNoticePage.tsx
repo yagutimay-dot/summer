@@ -79,7 +79,9 @@ export default function SummerNoticePage() {
           夏季休暇のお知らせ
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-7 sm:text-base sm:leading-8">
-          平素は格別のご高配を賜り、厚く御礼申し上げます。
+          <span>盛夏の候、皆様におかれましては、ますますご清栄のこととお慶び申し上げます</span>
+          <br />
+          <span>平素は格別のご高配を賜り、厚く御礼申し上げます。</span>
           <br />
           誠に勝手ながら、弊社の夏季休業につきまして
           <br />
@@ -101,6 +103,10 @@ export default function SummerNoticePage() {
               <dd className="mt-1 text-base">2026年8月17日（月）</dd>
             </div>
           </dl>
+          <div className="mt-5 border-t border-[#d7deea] pt-4 text-sm text-[#3b4960] sm:flex sm:items-center sm:gap-4">
+            <span className="font-medium text-[#263b57]">緊急連絡先</span>
+            <span className="mt-1 block sm:mt-0">古関勝　携帯：080-3700-4910</span>
+          </div>
         </div>
 
         <p className="mx-auto mt-5 max-w-2xl rounded-3xl border border-white/80 bg-white/70 p-5 text-center text-sm leading-7 sm:p-6 sm:text-base sm:leading-8">
