@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, CalendarDays, Pause, Play } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 
-const VIDEO_URL = `${import.meta.env.BASE_URL}videos/暑中見舞.mp4`
+const VIDEO_URL = `${import.meta.env.BASE_URL}videos/夏季休暇のお知らせ-8秒.mp4`
 
 export default function SummerNoticePage() {
   const prefersReducedMotion = useReducedMotion() ?? false
@@ -76,7 +76,7 @@ export default function SummerNoticePage() {
           株式会社デジタルキアロ
         </p>
         <h1 className="text-center text-3xl font-normal leading-tight tracking-tight sm:text-5xl">
-          暑中お見舞い申し上げます
+          夏季休暇のお知らせ
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-7 sm:text-base sm:leading-8">
           平素は格別のご高配を賜り、厚く御礼申し上げます。

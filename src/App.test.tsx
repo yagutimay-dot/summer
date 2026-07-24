@@ -12,7 +12,8 @@ describe('RIVR hero', () => {
   it('renders the complete hero content', () => {
     render(<App />)
 
-    expect(screen.getByRole('heading', { name: '暑中お見舞い申し上げます' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '夏季休暇のお知らせ' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: '暑中お見舞い申し上げます' })).not.toBeInTheDocument()
     expect(
       screen.getByText('デジタル　キアロ', {
         normalizer: getDefaultNormalizer({ collapseWhitespace: false }),
@@ -59,8 +60,9 @@ describe('RIVR hero', () => {
 
     expect(video).toHaveAttribute(
       'src',
-      '/summer/videos/暑中見舞.mp4',
+      '/summer/videos/夏季休暇のお知らせ-8秒.mp4',
     )
+    expect(video).not.toHaveAttribute('src', '/summer/videos/暑中見舞.mp4')
     expect(video).toHaveAttribute('autoplay')
     expect(video).toHaveAttribute('loop')
     expect(video).toHaveAttribute('playsinline')

@@ -33,8 +33,11 @@ describe('SummerNoticePage', () => {
 
     expect(screen.getByText('株式会社デジタルキアロ')).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: '暑中お見舞い申し上げます' }),
+      screen.getByRole('heading', { name: '夏季休暇のお知らせ' }),
     ).toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { name: '暑中お見舞い申し上げます' }),
+    ).not.toBeInTheDocument()
     expect(screen.getByText('2026年8月11日（火）〜8月16日（日）')).toBeInTheDocument()
     expect(screen.getByText('営業再開')).toBeInTheDocument()
     expect(screen.getByText('2026年8月17日（月）')).toBeInTheDocument()
@@ -70,7 +73,8 @@ describe('SummerNoticePage', () => {
     const { container } = render(<SummerNoticePage />)
     const video = container.querySelector('video')
 
-    expect(video).toHaveAttribute('src', '/summer/videos/暑中見舞.mp4')
+    expect(video).toHaveAttribute('src', '/summer/videos/夏季休暇のお知らせ-8秒.mp4')
+    expect(video).not.toHaveAttribute('src', '/summer/videos/暑中見舞.mp4')
     expect(video).toHaveAttribute('autoplay')
     expect(video).toHaveAttribute('loop')
     expect(video).toHaveAttribute('playsinline')
@@ -107,7 +111,7 @@ describe('SummerNoticePage', () => {
     const { container } = render(<SummerNoticePage />)
     const video = container.querySelector('video')
     const overlay = video?.nextElementSibling
-    const panel = screen.getByRole('heading', { name: '暑中お見舞い申し上げます' })
+    const panel = screen.getByRole('heading', { name: '夏季休暇のお知らせ' })
       .parentElement
 
     expect(overlay).toHaveClass('bg-[rgba(244,247,251,0.82)]')

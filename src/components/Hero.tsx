@@ -4,7 +4,7 @@ import BottomRightCorner from './BottomRightCorner'
 import HeroBadge from './HeroBadge'
 import Navbar from './Navbar'
 
-const VIDEO_URL = `${import.meta.env.BASE_URL}videos/暑中見舞.mp4`
+const VIDEO_URL = `${import.meta.env.BASE_URL}videos/夏季休暇のお知らせ-8秒.mp4`
 
 export default function Hero() {
   return (
@@ -31,7 +31,7 @@ export default function Hero() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              暑中お見舞い申し上げます
+              夏季休暇のお知らせ
             </motion.h1>
             <motion.p
               className="text-sm sm:text-base md:text-lg text-[#5E6470] opacity-80 leading-relaxed max-w-xl font-normal"

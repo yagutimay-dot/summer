@@ -10,7 +10,8 @@ describe('root HTML shell', () => {
   it('uses the approved 2026 Japanese document title', () => {
     const html = readFileSync(rootHtmlPath, 'utf8')
 
-    expect(html).toContain('<title>2026 — 暑中お見舞い</title>')
+    expect(html).toContain('<title>2026 — 夏季休暇のお知らせ</title>')
+    expect(html).not.toContain('<title>2026 — 暑中お見舞い</title>')
     expect(html).not.toContain('<title>RIVR')
   })
 })
